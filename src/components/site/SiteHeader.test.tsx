@@ -55,6 +55,37 @@ test('links the newsletter internally and the AI Review externally', async () =>
     )
 })
 
+test('closes the desktop menu after navigating to a program', async () => {
+    renderHeader()
+    const { trigger, user } = await openMenu('Programs')
+    const link = await screen.findByRole('link', { name: /^ProjectX/ })
+
+    await act(async () => user.click(link))
+
+    await waitFor(() =>
+        expect(trigger).toHaveAttribute('aria-expanded', 'false'),
+    )
+    await openMenu('Programs')
+    expect(
+        await screen.findByRole('link', { name: /^ProjectX/ }),
+    ).toHaveAttribute('aria-current', 'page')
+})
+
+test('moves keyboard focus through internal and external desktop links', async () => {
+    renderHeader()
+    const { trigger, user } = await openMenu('News')
+    const newsletter = await screen.findByRole('link', { name: /Newsletter/ })
+    const review = screen.getByRole('link', { name: /AI Review/ })
+
+    await act(async () => user.keyboard('{ArrowDown}'))
+    await waitFor(() => expect(newsletter).toHaveFocus())
+    await act(async () => user.keyboard('{ArrowDown}'))
+    await waitFor(() => expect(review).toHaveFocus())
+    await act(async () => user.keyboard('{Escape}'))
+    await waitFor(() => expect(trigger).toHaveFocus())
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+})
+
 test('closes the mobile menu after navigation and with Escape, restoring focus', async () => {
     const user = userEvent.setup()
     renderHeader()
