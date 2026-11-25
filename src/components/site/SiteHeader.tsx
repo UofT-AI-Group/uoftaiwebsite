@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { ComponentProps } from 'react'
 import { Link, useLocation } from 'react-router'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { FaDiscord } from 'react-icons/fa6'
@@ -29,29 +29,19 @@ function isCurrentLink(to: string, pathname: string, hash: string) {
 const LinkTarget = ({
     link,
     current,
-    className,
-    onNavigate,
-    children,
-}: {
+    ...props
+}: Omit<ComponentProps<'a'>, 'href'> & {
     link: SiteLink
     current: boolean
-    className?: string
-    onNavigate?: () => void
-    children: ReactNode
 }) =>
     isExternal(link.to) ? (
-        <a href={link.to} className={className} onClick={onNavigate}>
-            {children}
-        </a>
+        <a href={link.to} {...props} />
     ) : (
         <Link
             to={link.to}
-            className={className}
             aria-current={current ? 'page' : undefined}
-            onClick={onNavigate}
-        >
-            {children}
-        </Link>
+            {...props}
+        />
     )
 
 const ExternalMark = ({ to }: { to: string }) =>
@@ -330,7 +320,7 @@ const MobileNav = () => {
                                                 <LinkTarget
                                                     link={link}
                                                     current={current}
-                                                    onNavigate={close}
+                                                    onClick={close}
                                                     className={linkClass(
                                                         current,
                                                     )}
