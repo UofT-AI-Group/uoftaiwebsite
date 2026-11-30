@@ -27,9 +27,9 @@ Serves the production build locally for a final check before deploying.
 
 Lints the code using [Oxlint](https://oxc.rs/docs/guide/usage/linter).
 
-### `pnpm prettier:write`
+### `pnpm format`
 
-Formats the code using [Prettier](https://prettier.io/).
+Formats the code using [Oxfmt](https://oxc.rs/docs/guide/usage/formatter).
 
 ## Deployment
 
