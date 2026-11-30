@@ -26,32 +26,26 @@ const FAQ_ITEMS: Question[] = [
     {
         question: 'How can our organization get involved?',
         answer: (
-            <>
-                <p>We work with organizations in three main ways:</p>
-                <ul>
-                    <li>
-                        <strong>Sponsors:</strong> financial sponsorship across
-                        three tiers for ConferenceX, ProjectX, or year-round
-                        programming.
-                    </li>
-                    <li>
-                        <strong>Community partners:</strong> speaker
-                        engagements, workshops, mentorship, or pro-bono student
-                        project collaborations.
-                    </li>
-                    <li>
-                        <strong>Club partners:</strong> joint events and
-                        co-hosted sessions with student groups.
-                    </li>
-                </ul>
-            </>
+            <ul>
+                <li>
+                    <strong>Sponsors:</strong> three sponsorship tiers, detailed
+                    in our sponsorship package.
+                </li>
+                <li>
+                    <strong>Community partners:</strong> speaker engagements, or
+                    students working with your organization on pro-bono
+                    projects.
+                </li>
+                <li>
+                    <strong>Club partners:</strong> joint events with UofT AI.
+                </li>
+            </ul>
         ),
     },
     {
         question: 'What are the sponsorship tiers?',
         answer: (
             <>
-                <p>Our standard sponsorship tiers are:</p>
                 <ul>
                     <li>
                         <strong>Lunar:</strong> $5,000
@@ -64,41 +58,18 @@ const FAQ_ITEMS: Question[] = [
                     </li>
                 </ul>
                 <p>
-                    Email <a href={MAILTO}>{PARTNERSHIPS_EMAIL}</a> for the
-                    current sponsorship package and a full breakdown of benefits
-                    at each level.
+                    Email <a href={MAILTO}>{PARTNERSHIPS_EMAIL}</a> for our
+                    sponsorship package.
                 </p>
             </>
-        ),
-    },
-    {
-        question: 'What do ConferenceX sponsors receive?',
-        answer: (
-            <p>
-                Depending on tier, ConferenceX sponsors receive speaking or
-                panel slots, recruiting booths, access to attendee networking
-                sessions, and brand placement across the conference site and
-                on-site materials alongside our startup showcase.
-            </p>
-        ),
-    },
-    {
-        question: 'Can we sponsor a single event instead of the full year?',
-        answer: (
-            <p>
-                Yes. Partners can sponsor ConferenceX, ProjectX, or the club as
-                a whole. Let us know your goals and timeline when you reach out
-                and we will put together a matching option.
-            </p>
         ),
     },
     {
         question: 'Do UofT AI partnerships renew automatically?',
         answer: (
             <p>
-                No. Sponsorships do not renew automatically. We review every
-                partnership together at the end of the year before deciding on
-                the next cycle.
+                No. Sponsorships are not renewed automatically. Each partnership
+                is reviewed at the end of the year.
             </p>
         ),
     },
@@ -131,7 +102,7 @@ const Partner = () => (
             heading={
                 <SectionHeading
                     kicker="How we work together"
-                    lede="Whether you are hiring, mentoring researchers, or putting your team on stage, we shape partnerships around what matters to your organization."
+                    lede="Hire students, mentor researchers, put your team on stage, or support the research itself."
                 >
                     Ways to partner with UofT AI
                 </SectionHeading>
@@ -154,7 +125,7 @@ const Partner = () => (
             heading={
                 <SectionHeading
                     kicker="Programs & reach"
-                    lede="Most partnerships centre on our two annual flagship events, alongside workshops and guest talks through the year."
+                    lede="ConferenceX and ProjectX are our two flagship programs, alongside educational programs and guest lectures through the year."
                 >
                     Where sponsors show up
                 </SectionHeading>
@@ -193,7 +164,7 @@ const Partner = () => (
                 <SectionHeading
                     kicker="Track record"
                     className="pb-12"
-                    lede="Industry teams, research institutes, and venture firms that have supported ConferenceX and ProjectX."
+                    lede="Companies, research institutes, and organizations that have supported ConferenceX, ProjectX, and the club."
                 >
                     Past sponsors and partners
                 </SectionHeading>
@@ -224,8 +195,8 @@ const Partner = () => (
             lede={
                 <>
                     Write to <a href={MAILTO}>{PARTNERSHIPS_EMAIL}</a> for our
-                    current sponsorship package or to talk through a custom
-                    partnership.
+                    sponsorship package or to talk about other ways to work
+                    together.
                 </>
             }
         >

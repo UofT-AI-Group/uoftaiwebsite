@@ -24,23 +24,23 @@ export type PartnerOffering = {
 export const PARTNER_OFFERINGS: PartnerOffering[] = [
     {
         icon: Briefcase,
-        title: 'Recruit technical talent',
-        text: 'Share open roles, review opt-in student resumes, and meet undergraduates from computer science, engineering, cognitive science, and finance.',
+        title: 'Recruit student talent',
+        text: 'Get direct access to resumes and cover letters from students in computer science, cognitive science, finance, and other fields.',
     },
     {
         icon: GraduationCap,
         title: 'Mentor student researchers',
-        text: 'Work one-on-one or in small groups with undergraduates building original machine learning projects and preparing research submissions.',
+        text: 'Run one-on-one and group mentorship with undergraduates working in AI research, including ProjectX teams as they write their papers.',
     },
     {
         icon: Mic,
-        title: 'Speak and showcase at ConferenceX',
-        text: 'Host a main-stage talk, panel, or hands-on workshop, and run a booth alongside Toronto AI startups and researchers.',
+        title: 'Speak at ConferenceX',
+        text: 'Give a talk or host a panel on the ConferenceX main stage, as RBC, EY, and Intact did in 2026.',
     },
     {
         icon: FlaskConical,
-        title: 'Back ProjectX teams',
-        text: 'Support prize pools, judge final presentations, and help undergraduates from universities across North America turn research ideas into working papers.',
+        title: 'Back undergraduate research',
+        text: 'Give leading undergraduates a platform to showcase their AI research through ProjectX, where finalists present their work at ConferenceX.',
     },
 ]
 
@@ -52,25 +52,31 @@ export type PartnerProgram = {
     paragraphs: string[]
 }
 
+const programPhoto = (id: string) => {
+    const program = PROGRAMS.find((p) => p.id === id)
+    if (!program) throw new Error(`Unknown program: ${id}`)
+    return program.photo
+}
+
 export const PARTNER_PROGRAMS: PartnerProgram[] = [
     {
         title: 'ConferenceX',
         to: '/conferencex',
         cta: 'See ConferenceX',
-        photo: PROGRAMS[1].photo,
+        photo: programPhoto('conferencex'),
         paragraphs: [
-            'Our annual two-day conference brings together students, researchers, founders, and industry teams for talks, panels, workshops, and a Toronto AI startup showcase.',
-            'Sponsors take the stage for talks and panels, host recruiting booths in the pre-function space, and meet attendees throughout dedicated networking sessions.',
+            'Our annual conference brings talks and panels on AI and society together with a showcase of Toronto AI startups and hands-on workshops.',
+            'At ConferenceX 2026, RBC and EY gave talks on the main stage and Intact hosted a panel. Networking breaks between sessions connect attendees with recruiters, founders, and researchers.',
         ],
     },
     {
         title: 'ProjectX',
         to: '/projectx',
         cta: 'See ProjectX',
-        photo: PROGRAMS[0].photo,
+        photo: programPhoto('projectx'),
         paragraphs: [
-            'ProjectX is our annual undergraduate machine learning research competition, open to students across disciplines.',
-            'Partners fund prize pools, mentor teams over the competition cycle, and serve on the judging panel when finalists present their work.',
+            "North America's largest undergraduate ML research competition, open to every discipline.",
+            'Teams meet mentors and faculty advisors through the cycle, and judges who are professors or AI experts score every submission. The 2021 prize pool was $75,000.',
         ],
     },
 ]
