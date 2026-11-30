@@ -4,7 +4,9 @@ import type { Person } from '@/components/kit/Person'
 
 /** A run of text, a link, or a phrase set in bold. */
 export type Inline =
-    string | { text: string; href: string } | { strong: string }
+    | string
+    | { text: string; href: string }
+    | { strong: string }
 
 /** A single run, or several runs read as one sentence. */
 export type Rich = Inline | Inline[]
