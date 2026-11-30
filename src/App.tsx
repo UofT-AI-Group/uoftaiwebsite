@@ -5,7 +5,6 @@ import SiteFooter from './components/site/SiteFooter'
 import SiteHeader from './components/site/SiteHeader'
 import ScrollManager from './components/ScrollManager'
 
-const ChakraLayout = lazy(() => import('./layouts/ChakraLayout'))
 const PageNotFound = lazy(() => import('./pages/PageNotFound'))
 const Partner = lazy(() => import('./pages/Partner'))
 const ConferenceX = lazy(() => import('./pages/ConferenceX'))
@@ -30,9 +29,7 @@ export const App = () => (
                 </Route>
                 <Route path="/projectx" element={<ProjectX />} />
                 <Route path="/projectx/:year" element={<ProjectXArchive />} />
-                <Route element={<ChakraLayout />}>
-                    <Route path="/partner-with-us" element={<Partner />} />
-                </Route>
+                <Route path="/partner-with-us" element={<Partner />} />
                 <Route path="*" element={<PageNotFound />} />
             </Routes>
         </Suspense>
