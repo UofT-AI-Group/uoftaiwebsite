@@ -5,29 +5,29 @@ Built with [React](https://react.dev/), [Vite](https://vite.dev/), and
 
 ## Getting Started
 
-Requires Node.js 22.22 or newer. Clone the repository and run `npm install` to
+Requires Node.js 22.22 or newer. Clone the repository and run `pnpm install` to
 install all the dependencies.
 
 ## Available Scripts
 
-### `npm run dev`
+### `pnpm dev`
 
 Starts the development server at [http://localhost:5173](http://localhost:5173)
 with hot reloading.
 
-### `npm run build`
+### `pnpm build`
 
 Type-checks the project and builds it for production to the `dist` folder.
 
-### `npm run preview`
+### `pnpm preview`
 
 Serves the production build locally for a final check before deploying.
 
-### `npm run lint`
+### `pnpm lint`
 
 Lints the code using [Oxlint](https://oxc.rs/docs/guide/usage/linter).
 
-### `npm run prettier:write`
+### `pnpm prettier:write`
 
 Formats the code using [Prettier](https://prettier.io/).
 
