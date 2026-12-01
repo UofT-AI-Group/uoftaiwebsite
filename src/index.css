@@ -1,13 +1,4 @@
-/*
- * Utilities are imported outside any cascade layer on purpose. Inner pages
- * still load Chakra, whose reset is unlayered, and unlayered rules beat every
- * layered rule regardless of specificity. Keeping utilities unlayered lets a
- * class like `border` win over Chakra's `* { border-width: 0 }` by specificity.
- */
-@layer theme, base, components;
-@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/preflight.css' layer(base);
-@import 'tailwindcss/utilities.css';
+@import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 

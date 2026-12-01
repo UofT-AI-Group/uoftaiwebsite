@@ -1,7 +1,7 @@
 # UofT AI Website
 
-Built with [React](https://react.dev/), [Vite](https://vite.dev/), and
-[Chakra UI](https://v2.chakra-ui.com/).
+Built with [React](https://react.dev/), [Vite](https://vite.dev/),
+[Tailwind CSS](https://tailwindcss.com/), and [shadcn/ui](https://ui.shadcn.com/).
 
 ## Getting Started
 
