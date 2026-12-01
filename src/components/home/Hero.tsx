@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import DotField from '@/components/site/DotField'
 import { DiscordButton } from '@/components/kit/DiscordButton'
+import { UPCOMING } from '@/data/conferencex'
 import { wrap } from '@/lib/layout'
 import { cn } from '@/lib/utils'
 
@@ -22,13 +23,13 @@ const Hero = () => (
             )}
         >
             <Link
-                to="/conferencex"
+                to={UPCOMING.path}
                 className="focus-ring pointer-events-auto mb-10 inline-flex items-center gap-2.5 self-start rounded-full border border-[#2c2c32] bg-ink/60 py-2 pr-3.5 pl-2.5 text-[12.5px] text-[#d2d2d7] transition-colors duration-250 hover:border-brand motion-reduce:transition-none"
             >
                 <span className="shrink-0 rounded-full bg-brand/16 px-2 py-0.75 text-[11px] tracking-widest whitespace-nowrap text-[#e2c6f5] uppercase">
                     Up next
                 </span>
-                ConferenceX 2027: The Past and Future of AI →
+                ConferenceX {UPCOMING.year}, proposed theme: {UPCOMING.theme} →
             </Link>
             <h1
                 id="hero-title"

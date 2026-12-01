@@ -1,4 +1,4 @@
-import { useParams } from 'react-router'
+import { Navigate, useParams } from 'react-router'
 import { ArchiveBanner } from '@/components/kit/ArchiveBanner'
 import { ArchiveList } from '@/components/kit/ArchiveList'
 import {
@@ -284,10 +284,13 @@ const RecapPage = ({
 
 /**
  * One template for every past edition, filled from its module in
- * `src/data/conferencex`. Years without a recap fall through to the 404 page.
+ * `src/data/conferencex`. The upcoming year redirects to its own page, and
+ * other years without a recap fall through to the 404 page.
  */
 const ConferenceXRecap = () => {
     const { year } = useParams()
+    if (year === String(UPCOMING.year))
+        return <Navigate to={UPCOMING.path} replace />
     const recap = RECAPS.find((r) => String(r.year) === year)
     return recap ? (
         <RecapPage key={recap.year} recap={recap} />

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -16,7 +16,11 @@ export type Fact = {
 const bigNumber =
     'block text-[clamp(40px,5vw,72px)] font-light tracking-[-0.04em] tabular-nums'
 
-/** Counts up from 0 the first time it scrolls into view. */
+/**
+ * Counts up from 0 the first time it scrolls into view. Numbers already on
+ * screen at mount, or under reduced motion, render at their final value. The
+ * reset to 0 happens in a layout effect so the final value never paints first.
+ */
 const CountUp = ({
     to,
     prefix = '',
@@ -29,7 +33,7 @@ const CountUp = ({
     const ref = useRef<HTMLElement>(null)
     const [value, setValue] = useState(to)
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         const el = ref.current
         if (
             !el ||
@@ -37,6 +41,7 @@ const CountUp = ({
             el.getBoundingClientRect().top < window.innerHeight
         )
             return
+        setValue(0)
         let frame = 0
         const observer = new IntersectionObserver(
             ([entry]) => {

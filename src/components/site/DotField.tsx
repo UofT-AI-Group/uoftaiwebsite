@@ -74,10 +74,12 @@ const DotField = ({ className }: { className?: string }) => {
         const onLeave = () => {
             target = { x: -1e4, y: -1e4 }
         }
-        const onResize = () => {
+        // The host can change height without the window resizing (e.g. when a
+        // webfont swaps in and the headline rewraps).
+        const resizeObserver = new ResizeObserver(() => {
             resize()
             if (reduceMotion) draw(0)
-        }
+        })
         const observer = new IntersectionObserver(([entry]) => {
             const wasVisible = visible
             visible = entry.isIntersecting
@@ -87,16 +89,16 @@ const DotField = ({ className }: { className?: string }) => {
 
         resize()
         frame = requestAnimationFrame(draw)
+        resizeObserver.observe(host)
         host.addEventListener('pointermove', onMove)
         host.addEventListener('pointerleave', onLeave)
-        window.addEventListener('resize', onResize)
         observer.observe(host)
 
         return () => {
             cancelAnimationFrame(frame)
             host.removeEventListener('pointermove', onMove)
             host.removeEventListener('pointerleave', onLeave)
-            window.removeEventListener('resize', onResize)
+            resizeObserver.disconnect()
             observer.disconnect()
         }
     }, [])
