@@ -17,24 +17,28 @@ export const AI_REVIEW_URL = 'https://torontoaireview.framer.website/'
 
 export type SiteLink = { label: string; to: string; description?: string }
 
+/**
+ * Sponsors are the audience most likely to scan the header for a way in, so
+ * this sits at the top level next to the Discord button instead of in a menu.
+ */
+export const PARTNER_LINK: SiteLink = {
+    label: 'Partner with us',
+    to: '/partner-with-us',
+}
+
 export const NAV_GROUPS: { label: string; links: SiteLink[] }[] = [
     {
         label: 'About',
         links: [
             {
-                label: 'What we run',
-                to: '/#programs',
-                description: 'ProjectX and ConferenceX',
+                label: 'Who we are',
+                to: '/#about',
+                description: 'Our community and mission',
             },
             {
                 label: 'Our team',
                 to: '/#team',
                 description: 'The 2026–27 executive team',
-            },
-            {
-                label: 'Partner with us',
-                to: '/partner-with-us',
-                description: 'Sponsor an event or the club',
             },
         ],
     },

@@ -13,9 +13,6 @@ const Join = () => (
         <Button asChild variant="outline">
             <a href={`mailto:${GENERAL_EMAIL}`}>Get in touch</a>
         </Button>
-        <Button asChild variant="outline">
-            <Link to="/partner-with-us">Partner with us</Link>
-        </Button>
     </CtaBand>
 )
 

@@ -43,6 +43,15 @@ test.each([
     },
 )
 
+test('shows Partner with us at the top level and marks it current', () => {
+    renderHeader('/partner-with-us')
+    const link = within(
+        screen.getByRole('navigation', { name: 'Main navigation' }),
+    ).getByRole('link', { name: 'Partner with us' })
+    expect(link).toHaveAttribute('href', '/partner-with-us')
+    expect(link).toHaveAttribute('aria-current', 'page')
+})
+
 test('links the newsletter internally and the AI Review externally', async () => {
     renderHeader()
     await openMenu('News')

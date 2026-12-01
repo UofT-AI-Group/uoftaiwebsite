@@ -13,7 +13,7 @@ import {
     SheetTitle,
     SheetTrigger,
 } from '@/components/ui/sheet'
-import { DISCORD_URL, NAV_GROUPS, isExternal } from '@/data/site'
+import { DISCORD_URL, NAV_GROUPS, PARTNER_LINK, isExternal } from '@/data/site'
 import type { SiteLink } from '@/data/site'
 import { wrap } from '@/lib/layout'
 import { cn } from '@/lib/utils'
@@ -97,14 +97,33 @@ const DesktopNav = () => {
         setValue(next)
     }
 
-    const homeCurrent = isCurrentLink('/', pathname, hash)
+    const topLink = ({ label, to }: SiteLink) => {
+        const current = isCurrentLink(to, pathname, hash)
+        return (
+            <Nav.Item>
+                <Nav.Link asChild active={current}>
+                    <Link
+                        to={to}
+                        data-current={current || undefined}
+                        aria-current={current ? 'page' : undefined}
+                        className={itemClass}
+                        onPointerEnter={(e) => glideTo(e.currentTarget)}
+                        onFocus={(e) => glideTo(e.currentTarget)}
+                    >
+                        {label}
+                        <CurrentLine />
+                    </Link>
+                </Nav.Link>
+            </Nav.Item>
+        )
+    }
 
     return (
         <Nav.Root
             value={value}
             onValueChange={onValueChange}
             aria-label="Main navigation"
-            className="relative hidden md:block"
+            className="relative hidden lg:block"
         >
             <Nav.List
                 className="relative flex items-center"
@@ -134,21 +153,7 @@ const DesktopNav = () => {
                         width: glide.width,
                     }}
                 />
-                <Nav.Item>
-                    <Nav.Link asChild active={homeCurrent}>
-                        <Link
-                            to="/"
-                            data-current={homeCurrent || undefined}
-                            aria-current={homeCurrent ? 'page' : undefined}
-                            className={itemClass}
-                            onPointerEnter={(e) => glideTo(e.currentTarget)}
-                            onFocus={(e) => glideTo(e.currentTarget)}
-                        >
-                            Home
-                            <CurrentLine />
-                        </Link>
-                    </Nav.Link>
-                </Nav.Item>
+                {topLink({ label: 'Home', to: '/' })}
                 {NAV_GROUPS.map((group) => {
                     const groupCurrent = group.links.some((link) =>
                         isCurrentLink(link.to, pathname, hash),
@@ -214,6 +219,7 @@ const DesktopNav = () => {
                         </Nav.Item>
                     )
                 })}
+                {topLink(PARTNER_LINK)}
             </Nav.List>
 
             <div
@@ -246,7 +252,7 @@ const MobileNav = () => {
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="-mr-2.5 md:hidden"
+                    className="-mr-2.5 lg:hidden"
                     aria-label="Open menu"
                 >
                     <Menu aria-hidden="true" />
@@ -341,9 +347,22 @@ const MobileNav = () => {
                 <div
                     className={cn(
                         wrap,
-                        'max-w-160 pt-4 pb-[max(24px,env(safe-area-inset-bottom))]',
+                        'flex max-w-160 flex-col gap-3 pt-4 pb-[max(24px,env(safe-area-inset-bottom))]',
                     )}
                 >
+                    <Button asChild variant="outline" className="h-13 w-full">
+                        <Link
+                            to={PARTNER_LINK.to}
+                            onClick={close}
+                            aria-current={
+                                isCurrentLink(PARTNER_LINK.to, pathname, hash)
+                                    ? 'page'
+                                    : undefined
+                            }
+                        >
+                            {PARTNER_LINK.label}
+                        </Link>
+                    </Button>
                     <Button asChild className="h-13 w-full">
                         <a href={DISCORD_URL} onClick={close}>
                             <FaDiscord aria-hidden="true" />
