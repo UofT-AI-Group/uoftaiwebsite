@@ -22,6 +22,7 @@ import vector from '../static/assets/home/logo-vector.webp'
 import ripple from '../static/assets/ripple-logo.svg'
 import uoft from '../static/assets/uoft-logo.png'
 import wombo from '../static/assets/wombo-logo.svg'
+import { UPCOMING } from '@/data/conferencex'
 import type { Fact } from '@/components/kit/FactRow'
 import type { Logo } from '@/components/kit/LogoWall'
 import type { Person } from '@/components/kit/Person'
@@ -51,7 +52,7 @@ export const ABOUT = [
 export const STATS: Fact[] = [
     { value: 500, label: 'ConferenceX 2024 attendees', suffix: '+' },
     { value: 150, label: 'ProjectX 2021 competitors', suffix: '+' },
-    { value: 70, label: 'ProjectX 2020 prize pool', prefix: '$', suffix: 'K' },
+    { value: 65, label: 'ProjectX 2020 prize pool', prefix: '$', suffix: 'K' },
     { value: 36, label: 'universities in ProjectX 2020–22' },
 ]
 
@@ -215,10 +216,10 @@ export const EVENTS: PastEvent[] = [
         detail: 'Theme: What is Progress?',
     },
     {
-        year: 2027,
+        year: UPCOMING.year,
         name: 'ConferenceX',
-        to: '/conferencex',
-        detail: 'Proposed theme: The Past and Future of AI',
+        to: UPCOMING.path,
+        detail: `Proposed theme: ${UPCOMING.theme}`,
         upcoming: true,
     },
 ]

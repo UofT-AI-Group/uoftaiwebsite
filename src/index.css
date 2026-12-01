@@ -74,14 +74,6 @@
     font-display: swap;
     src: url('/fonts/Tabular-BoldItalic.otf') format('opentype');
 }
-@font-face {
-    font-family: 'Tenor Sans';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url('https://fonts.gstatic.com/s/tenorsans/v21/bx6ANxqUneKx06UkIXISr3I.ttf')
-        format('truetype');
-}
 
 :root {
     --ink: #0b0b0d;

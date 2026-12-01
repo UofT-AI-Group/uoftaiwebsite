@@ -6,19 +6,27 @@ const torontoDate = new Intl.DateTimeFormat('en-CA', {
 })
 
 /**
- * Marks each milestone as done, next or still to come. Milestones without an
- * `until` date count as done, so past cycles need no dates at all.
+ * Marks each milestone as done, next or still to come. Every milestone sharing
+ * the earliest upcoming `until` date is next, since items like parallel stream
+ * sessions run at the same time. Milestones without an `until` date count as
+ * done, so past cycles need no dates at all.
  */
 export const withStates = (
     items: Milestone[],
     now = new Date(),
 ): KitMilestone[] => {
     const today = torontoDate.format(now)
-    let nextFound = false
-    return items.map(({ until, ...item }) => {
-        if (!until || until < today) return { ...item, state: 'past' }
-        const state = nextFound ? 'future' : 'next'
-        nextFound = true
-        return { ...item, state }
-    })
+    const nextUntil = items
+        .map(({ until }) => until)
+        .filter((until) => until && until >= today)
+        .sort()[0]
+    return items.map(({ until, ...item }) => ({
+        ...item,
+        state:
+            !until || until < today
+                ? 'past'
+                : until === nextUntil
+                  ? 'next'
+                  : 'future',
+    }))
 }
