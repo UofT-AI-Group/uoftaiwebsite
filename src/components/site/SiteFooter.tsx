@@ -3,6 +3,7 @@ import { FaEnvelope } from 'react-icons/fa6'
 import {
     AI_REVIEW_URL,
     GENERAL_EMAIL,
+    PARTNER_LINK,
     PARTNERSHIPS_EMAIL,
     SOCIAL_LINKS,
     isExternal,
@@ -18,7 +19,6 @@ const COLUMNS = [
         links: [
             { label: 'ConferenceX', to: '/conferencex' },
             { label: 'ProjectX', to: '/projectx' },
-            { label: 'Partner with us', to: '/partner-with-us' },
         ],
     },
     {
@@ -112,9 +112,13 @@ const SiteFooter = () => (
                 <h2 className="mb-3.5 text-[13px] text-dim">Contact</h2>
                 <dl className="flex flex-col gap-3.5">
                     {[
-                        ['General', GENERAL_EMAIL],
-                        ['Partnerships', PARTNERSHIPS_EMAIL],
-                    ].map(([label, email]) => (
+                        { label: 'General', email: GENERAL_EMAIL },
+                        {
+                            label: 'Partnerships',
+                            email: PARTNERSHIPS_EMAIL,
+                            page: PARTNER_LINK,
+                        },
+                    ].map(({ label, email, page }) => (
                         <div key={label}>
                             <dt className="font-sans text-[13px] text-[#6f6f76]">
                                 {label}
@@ -127,6 +131,16 @@ const SiteFooter = () => (
                                     {email}
                                 </a>
                             </dd>
+                            {page && (
+                                <dd>
+                                    <Link
+                                        to={page.to}
+                                        className={cn(emailLink, 'text-dim')}
+                                    >
+                                        {page.label} →
+                                    </Link>
+                                </dd>
+                            )}
                         </div>
                     ))}
                 </dl>
