@@ -1,14 +1,18 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
 
+/** Section ids that were renamed, so links shared before the rename still land. */
+const HASH_ALIASES: Record<string, string> = { 'meet-the-team': 'team' }
+
 const findHashTarget = (hash: string) => {
-    const id = hash.slice(1)
+    let id = hash.slice(1)
     if (!id) return null
     try {
-        return document.getElementById(decodeURIComponent(id))
+        id = decodeURIComponent(id)
     } catch {
-        return document.getElementById(id)
+        // Malformed escapes are looked up as written.
     }
+    return document.getElementById(HASH_ALIASES[id] ?? id)
 }
 
 /**
