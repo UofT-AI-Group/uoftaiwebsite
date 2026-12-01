@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { LogoWall } from '@/components/kit/LogoWall'
 import { Section, SectionHeading } from '@/components/kit/Section'
-import { buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button-variants'
 import { PAST_PARTNERS, SPONSORS_2026 } from '@/data/home'
 
 const Sponsors = () => (
