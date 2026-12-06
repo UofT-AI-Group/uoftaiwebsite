@@ -63,7 +63,7 @@ export const PARTNER_PROGRAMS: PartnerProgram[] = [
         title: 'ConferenceX',
         to: '/conferencex',
         cta: 'See ConferenceX',
-        photo: programPhoto('conferencex'),
+        photo: { ...programPhoto('conferencex'), position: '50% 48%' },
         paragraphs: [
             'Our annual conference brings talks and panels on AI and society together with a showcase of Toronto AI startups and hands-on workshops.',
             'At ConferenceX 2026, RBC and EY gave talks on the main stage and Intact hosted a panel. Networking breaks between sessions connect attendees with recruiters, founders, and researchers.',
