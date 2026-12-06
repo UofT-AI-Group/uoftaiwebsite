@@ -25,9 +25,7 @@ export const cycle2026: ProjectXCycle = {
     status: 'Applications closed. Submissions due January 15, 2027',
     intro: [
         [
-            'Project X is UofT AI’s undergraduate AI research competition. Over four months, teams research and present original work on AI innovation, regulation, and the speed of progress. It’s open to anyone at or below the undergraduate level, and every team needs a faculty advisor from an accredited institution by ',
-            { strong: 'January 15' },
-            '.',
+            'Project X is UofT AI’s undergraduate AI research competition. Over four months, teams research and present original work on AI and the speed of progress.',
         ],
     ],
     actions: [
