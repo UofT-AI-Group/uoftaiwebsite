@@ -8,14 +8,16 @@ export type Person = {
     photo: string
     /** Set on its own line under the role, for people listed with an employer. */
     org?: string
+    /** Photographer attribution, for photos licensed on condition of credit. Shown on `lg` cards only. */
+    credit?: string
 }
 
 const photoClass =
     'aspect-[4/5] w-full bg-raised object-cover transition-transform duration-600 ease-out-soft group-hover:scale-105 motion-reduce:transition-none'
 
-/** A 4:5 portrait with name and role. `lg` is for a single featured person. */
+/** A 4:5 portrait with name and role. `lg` is for a featured person shown with their bio. */
 export const PersonCard = ({
-    person: { name, role, photo, org },
+    person: { name, role, photo, org, credit },
     size = 'md',
     className,
 }: {
@@ -46,6 +48,11 @@ export const PersonCard = ({
                     <span className="mt-0.5 block font-sans text-[15px] text-dim">
                         {org}
                     </span>
+                )}
+                {credit && (
+                    <small className="mt-2 block font-sans text-xs text-dim">
+                        {credit}
+                    </small>
                 )}
             </figcaption>
         ) : (
