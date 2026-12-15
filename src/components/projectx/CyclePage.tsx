@@ -245,21 +245,25 @@ export const CyclePage = ({
                         </SectionHeading>
                     }
                 >
-                    {featured?.map(({ bio, ...person }) => (
-                        <div
-                            key={person.name}
-                            className="grid gap-8 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
-                        >
-                            <PersonCard
-                                person={person}
-                                size="lg"
-                                className="max-w-xs"
-                            />
-                            <div className="copy text-[15px]/[1.7]">
-                                <p>{bio}</p>
-                            </div>
+                    {featured && (
+                        <div className="grid gap-16">
+                            {featured.map(({ bio, ...person }) => (
+                                <div
+                                    key={person.name}
+                                    className="grid gap-8 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+                                >
+                                    <PersonCard
+                                        person={person}
+                                        size="lg"
+                                        className="max-w-xs"
+                                    />
+                                    <div className="copy text-[15px]/[1.7]">
+                                        <p>{bio}</p>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
-                    ))}
+                    )}
                     {people && <PersonGrid people={people} />}
                 </Section>
             ))}

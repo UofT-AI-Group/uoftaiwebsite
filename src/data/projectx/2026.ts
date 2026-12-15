@@ -1,10 +1,13 @@
 import benjaminSanchezLengeling from '../../static/assets/projectx/2026/benjamin-sanchez-lengeling.webp'
+import bruceSchneier from '../../static/assets/projectx/2026/bruce-schneier.webp'
 import evanLight from '../../static/assets/projectx/2026/evan-light.webp'
 import fernandoYanez from '../../static/assets/projectx/2026/fernando-yanez.webp'
 import helenaWright from '../../static/assets/projectx/2026/helena-wright.webp'
 import konradSamsel from '../../static/assets/projectx/2026/konrad-samsel.webp'
+import manosPapagelis from '../../static/assets/projectx/2026/manos-papagelis.webp'
 import nickJia from '../../static/assets/projectx/2026/nick-jia.webp'
 import paoloGranata from '../../static/assets/projectx/2026/paolo-granata.webp'
+import reneeSirbu from '../../static/assets/projectx/2026/renee-sirbu.webp'
 import saiTedla from '../../static/assets/projectx/2026/sai-tedla.webp'
 import sebastianJaimungal from '../../static/assets/projectx/2026/sebastian-jaimungal.webp'
 import veraKhovanskaya from '../../static/assets/projectx/2026/vera-khovanskaya.webp'
@@ -160,6 +163,25 @@ export const cycle2026: ProjectXCycle = {
                     role: 'St. Michael’s College, University of Toronto',
                     photo: paoloGranata,
                     bio: 'Paolo Granata is a faculty member of Book and Media Studies at St. Michael’s College, University of Toronto, where he also holds affiliations with the Schwartz Reisman Institute for Technology and Society and the School of Cities. An award-winning educator and cross-disciplinary media scholar, his research spans media ethics, philosophy of technology, semiotics, and digital equity. In 2019 he founded the Media Ethics Lab at UofT, a research hub dedicated to examining the ethical, political, and societal dimensions of digital media and emerging technologies. He is a Marshall McLuhan Centenary Fellow, a Senior Fellow at Massey College, and has held visiting professorships at institutions across Italy, Brazil, and China. His work as a cultural strategist contributed to Toronto’s designation as a UNESCO Creative City in 2017.',
+                },
+                {
+                    name: 'Bruce Schneier',
+                    role: 'Harvard Kennedy School; Munk School, University of Toronto',
+                    photo: bruceSchneier,
+                    credit: 'Photo by Jamie Napier',
+                    bio: 'Bruce Schneier is an internationally renowned security technologist, called a “security guru” by The Economist. He is the author of over one dozen books—including his latest, Rewiring Democracy—as well as hundreds of articles, essays, and academic papers. His influential newsletter “Crypto-Gram” and his blog “Schneier on Security” are read by over 250,000 people. He has testified before Congress, is a frequent guest on television and radio, has served on several government committees, and is regularly quoted in the press. Schneier is a fellow at the Berkman Klein Center for Internet & Society at Harvard University and the Munk School at the University of Toronto; a Lecturer in Public Policy at the Harvard Kennedy School; a board member of the Electronic Frontier Foundation and AccessNow; and an Advisory Board Member of the Electronic Privacy Information Center and VerifiedVoting.org. He is the Chief of Security Architecture at Inrupt, Inc.',
+                },
+                {
+                    name: 'Renée Sirbu',
+                    role: 'IHPST, University of Toronto',
+                    photo: reneeSirbu,
+                    bio: 'Renée Andrea Sirbu is a Ph.D. student at IHPST. She received her B.Sc. in Human Biology, Bioethics, and Philosophy at UofT and her M.P.H. in Health Policy and Public Health Modeling from Yale, and previously worked as a predoctoral researcher at Yale’s Digital Ethics Center. Her research explores the intersection of mortality and digital technology, focusing on human-computer interaction, brain-computer interfaces, and AI in clinical settings.',
+                },
+                {
+                    name: 'Manos Papagelis',
+                    role: 'Lassonde School of Engineering, York University',
+                    photo: manosPapagelis,
+                    bio: 'Manos Papagelis is an Associate Professor in the Department of Electrical Engineering and Computer Science at the Lassonde School of Engineering, York University, Canada, where he co-directs the Data Mining Lab. He received his PhD in Computer Science from the University of Toronto and conducted postdoctoral research at the University of California, Berkeley. His research lies at the intersection of data science and machine learning, with particular emphasis on graph learning, mobility intelligence, and generative and agentic AI. His work bridges fundamental algorithmic advances and real-world challenges in urban mobility, intelligent transportation, social networks, and autonomous systems, driving both scientific discovery and technological innovation.',
                 },
             ],
         },
