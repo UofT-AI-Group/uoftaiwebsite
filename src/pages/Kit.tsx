@@ -93,9 +93,9 @@ const Kit = () => (
             variant="upcoming"
             title="ConferenceX"
             edition={2027}
-            subtitle="The Past and Future of AI"
+            subtitle="Build / Break"
             status="Program and dates to be announced"
-            lede="Proposed theme. Join the Discord to hear first when speakers and tickets are announced."
+            lede="Join the Discord to hear first when speakers and tickets are announced."
             actions={
                 <>
                     <DiscordButton />

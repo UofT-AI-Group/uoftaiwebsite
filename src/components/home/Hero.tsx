@@ -29,7 +29,7 @@ const Hero = () => (
                 <span className="shrink-0 rounded-full bg-brand/16 px-2 py-0.75 text-[11px] tracking-widest whitespace-nowrap text-[#e2c6f5] uppercase">
                     Up next
                 </span>
-                ConferenceX {UPCOMING.year}, proposed theme: {UPCOMING.theme} →
+                ConferenceX {UPCOMING.year}, theme: {UPCOMING.theme} →
             </Link>
             <h1
                 id="hero-title"

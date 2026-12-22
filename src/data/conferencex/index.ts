@@ -24,7 +24,7 @@ export const ALL_EDITIONS: Edition[] = [
         year: UPCOMING.year,
         title: 'ConferenceX',
         href: UPCOMING.path,
-        detail: `Proposed theme: ${UPCOMING.theme}`,
+        detail: `Theme: ${UPCOMING.theme}`,
         upcoming: true,
     },
     ...PAST_EDITIONS,
