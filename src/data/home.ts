@@ -219,7 +219,7 @@ export const EVENTS: PastEvent[] = [
         year: UPCOMING.year,
         name: 'ConferenceX',
         to: UPCOMING.path,
-        detail: `Proposed theme: ${UPCOMING.theme}`,
+        detail: `Theme: ${UPCOMING.theme}`,
         upcoming: true,
     },
 ]

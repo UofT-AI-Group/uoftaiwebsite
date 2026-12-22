@@ -93,7 +93,6 @@ export type UpcomingEdition = {
     year: number
     path: string
     description: string
-    /** Labelled as proposed until the program is confirmed. */
     theme: string
     status: string
     lede: string
