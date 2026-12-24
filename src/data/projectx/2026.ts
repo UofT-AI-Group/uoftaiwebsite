@@ -98,10 +98,9 @@ export const cycle2026: ProjectXCycle = {
                 until: '2027-01-15',
             },
             {
-                date: 'Feb',
+                date: 'Feb 6–7',
                 title: 'ConferenceX presentations and awards',
-                detail: 'Date TBA',
-                until: '2027-02-28',
+                until: '2027-02-07',
             },
         ],
     },
@@ -144,7 +143,7 @@ export const cycle2026: ProjectXCycle = {
         },
         {
             title: 'ConferenceX',
-            date: 'February 2027 (date TBA)',
+            date: 'February 6–7, 2027',
             format: 'Live presentations and awards ceremony',
             description:
                 'Finalists present their work live to the judges, and the winning team from each stream gives a 10-minute slide presentation. Every team can attend virtually.',
@@ -309,7 +308,7 @@ export const cycle2026: ProjectXCycle = {
         {
             question: 'What is ConferenceX?',
             answer: [
-                'It’s UofT AI’s showcase at the end of the sprint, where finalists from each stream present their work live. It takes place in February 2027, with the exact date and location TBA.',
+                'It’s UofT AI’s showcase at the end of the sprint, where finalists from each stream present their work live. It takes place on February 6 and 7, 2027 in Toronto, with the venue TBA.',
             ],
         },
         {

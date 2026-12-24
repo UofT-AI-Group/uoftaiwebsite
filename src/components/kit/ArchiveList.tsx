@@ -61,7 +61,7 @@ export const ArchiveList = ({
                             )}
                         </h3>
                         {detail && (
-                            <p className="mt-1 font-sans text-[13px]/[1.45] text-dim">
+                            <p className="text-balance mt-1 font-sans text-[13px]/[1.45] text-dim">
                                 {detail}
                             </p>
                         )}

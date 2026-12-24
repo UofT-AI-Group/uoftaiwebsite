@@ -271,6 +271,7 @@ body {
 @utility copy {
     font-family: var(--font-sans);
     color: var(--prose);
+    text-wrap: pretty;
 
     & > * + * {
         margin-top: 0.85em;

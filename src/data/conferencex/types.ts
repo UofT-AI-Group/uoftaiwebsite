@@ -88,12 +88,42 @@ export type Recap = {
     sponsors: { title: string; groups: LogoGroup[] }
 }
 
+export type Tickets = {
+    href: string
+    /** A one or two word label, e.g. "Early bird". */
+    tag: string
+    status: string
+    cta: string
+    lede: string
+    /** The line beside the ticket button that closes the page. */
+    closing: string
+    /** Cheapest first. Prices are in Canadian dollars. */
+    types: {
+        name: string
+        text: string
+        /** `later` is the regular price, while an early bird price is on. */
+        prices: { label: string; now: number; later?: number }[]
+    }[]
+}
+
 /** The edition that hasn't happened yet. */
 export type UpcomingEdition = {
     year: number
     path: string
     description: string
     theme: string
+    dates: string
     status: string
     lede: string
+    facts: Fact[]
+    /** What the theme means and what happens on each day. */
+    program: {
+        title: string
+        lede: string
+        days: { label: string; title: string; text: string }[]
+    }
+    tickets: Tickets
+    faq: Question[]
+    pastLede: string
+    closing: string
 }

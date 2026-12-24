@@ -48,12 +48,16 @@ const Chapter = ({
             {program.description}
         </p>
         <FactRow facts={program.facts} size="sm" className="mt-5.5 mb-6.5" />
-        <Link
-            to={program.to}
-            className="link-line focus-ring self-start text-sm max-lg:inline-block"
-        >
-            Explore {program.name} →
-        </Link>
+        <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm">
+            {program.tickets && (
+                <a href={program.tickets.href} className="link-line focus-ring">
+                    {program.tickets.cta} <span aria-hidden="true">↗</span>
+                </a>
+            )}
+            <Link to={program.to} className="link-line focus-ring">
+                Explore {program.name} →
+            </Link>
+        </div>
     </article>
 )
 

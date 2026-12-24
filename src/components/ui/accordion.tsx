@@ -32,7 +32,7 @@ function AccordionTrigger({
             <AccordionPrimitive.Trigger
                 data-slot="accordion-trigger"
                 className={cn(
-                    'group focus-ring flex flex-1 items-start justify-between gap-6 py-6 text-left text-[17px]/[1.4] tracking-[-0.01em] transition-colors duration-250 hover:text-white motion-reduce:transition-none md:text-lg/[1.4]',
+                    'group focus-ring flex flex-1 items-start justify-between gap-6 py-6 text-left text-[17px]/[1.4] text-balance tracking-[-0.01em] transition-colors duration-250 hover:text-white motion-reduce:transition-none md:text-lg/[1.4]',
                     className,
                 )}
                 {...props}

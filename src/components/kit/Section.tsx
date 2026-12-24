@@ -89,7 +89,7 @@ const headingVariants = cva('font-normal tracking-[-0.03em] text-balance', {
         size: {
             sm: 'max-w-205 text-[clamp(26px,2.6vw,38px)]/[1.1]',
             md: 'max-w-205 text-[clamp(30px,4vw,56px)]/[1.05]',
-            lg: 'text-[clamp(36px,6vw,88px)]/[1]',
+            lg: 'text-[clamp(min(36px,9.4vw),6vw,88px)]/[1]',
         },
     },
 })
