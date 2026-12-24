@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import DotField from '@/components/site/DotField'
 import { DiscordButton } from '@/components/kit/DiscordButton'
@@ -22,15 +21,16 @@ const Hero = () => (
                 'pointer-events-none relative z-1 flex min-h-[calc(100svh-var(--site-header-height))] flex-col justify-center pt-18 pb-24',
             )}
         >
-            <Link
-                to={UPCOMING.path}
+            <a
+                href={UPCOMING.tickets.href}
                 className="focus-ring pointer-events-auto mb-10 inline-flex items-center gap-2.5 self-start rounded-full border border-[#2c2c32] bg-ink/60 py-2 pr-3.5 pl-2.5 text-[12.5px] text-[#d2d2d7] transition-colors duration-250 hover:border-brand motion-reduce:transition-none"
             >
                 <span className="shrink-0 rounded-full bg-brand/16 px-2 py-0.75 text-[11px] tracking-widest whitespace-nowrap text-[#e2c6f5] uppercase">
-                    Up next
+                    {UPCOMING.tickets.tag}
                 </span>
-                ConferenceX {UPCOMING.year}, theme: {UPCOMING.theme} →
-            </Link>
+                ConferenceX tickets, {UPCOMING.dates}{' '}
+                <span aria-hidden="true">↗</span>
+            </a>
             <h1
                 id="hero-title"
                 className="max-w-275 text-[clamp(34px,5.3vw,76px)]/[1.04] font-normal tracking-[-0.035em] text-balance"

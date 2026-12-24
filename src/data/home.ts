@@ -63,6 +63,8 @@ export type Program = {
     to: string
     description: string
     facts: { label: string; value: string }[]
+    /** Where to buy tickets, while they are on sale. */
+    tickets?: { href: string; cta: string }
     photo: {
         src: string
         srcSet: string
@@ -99,9 +101,10 @@ export const PROGRAMS: Program[] = [
         description:
             'Two days of talks and panels on AI and society, plus a showcase of Toronto AI startups.',
         facts: [
-            { label: '2026 theme', value: 'The Intelligence Test' },
-            { label: 'Dates', value: 'Jan 24 and 25, 2026' },
+            { label: `${UPCOMING.year} theme`, value: UPCOMING.theme },
+            { label: 'Dates', value: UPCOMING.dates },
         ],
+        tickets: UPCOMING.tickets,
         photo: {
             src: conferencex1100,
             srcSet: `${conferencex640} 640w, ${conferencex1100} 1100w`,
